@@ -1,0 +1,817 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antonio Turner | Game Developer</title>
+
+    <style>
+        /* Global Styling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: #191c24;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            color: #8ecbff;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* Containers / Cards */
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 30px auto;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background-color: #222733;
+            border: 1px solid #343b49;
+            border-radius: 8px;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+            .card h3 {
+                margin-top: 0;
+                color: #8ecbff;
+                font-size: 22px;
+                text-align: center;
+            }
+
+            .card h4 {
+                margin: 18px 0 8px;
+                color: #8ecbff;
+                font-size: 15px;
+                text-align: center;
+            }
+
+            .card ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                text-align: center;
+            }
+
+            .card li {
+                padding: 5px 0;
+                font-size: 15px;
+                text-align: center;
+            }
+
+        /* Buttons */
+        .navigation-button {
+            display: inline-block;
+            padding: 10px 14px;
+            border: 1px solid #ffffff;
+            border-radius: 5px;
+            background-color: transparent;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: normal;
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .navigation-button:hover {
+            background-color: transparent;
+            color: #8ecbff;
+            border-color: #8ecbff;
+
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 25px;
+            background-color: #101114;
+            transition: padding 0.3s ease;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 30px;
+                text-align: left;
+                transition: font-size 0.3s ease;
+            }
+            .header h1 a {
+                color: inherit;
+                font: inherit;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+            .header h1 a:hover {
+                color: #8ecbff;
+
+            }
+            .header p {
+                max-height: 30px;
+                margin: 10px 30px 20px;
+                font-size: 15px;
+                text-align: left;
+                opacity: 1;
+                overflow: hidden;
+                transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+            }
+
+            .header.scrolled ~ main .section {
+                scroll-margin-top: 90px;
+            }
+
+                .header.scrolled h1 {
+                    font-size: 22px;
+                }
+
+                .header.scrolled p {
+                    max-height: 0;
+                    margin: 0 30px;
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+        /* Header Navigation */
+        .navigation {
+            position: absolute;
+            top: 30px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .navigation a {
+                padding: 10px 14px;
+                border: 1px solid #ffffff;
+                border-radius: 5px;
+                background-color: transparent;
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 15px;
+                font-weight: normal;
+                text-decoration: none;
+                transition: color 0.2s ease, border-color 0.2s ease;
+            }
+
+                .navigation a:hover {
+                    background-color: transparent;
+                    color: #8ecbff;
+                    border-color: #8ecbff;
+                }
+
+        .header.scrolled .navigation {
+            top: 8px;
+        }
+
+            .header.scrolled .navigation a {
+                padding: 6px 10px;
+            }
+
+        /* Sections */
+        .section {
+            min-height: 500px;
+            padding: 10px 25px;
+            scroll-margin-top: 130px;
+        }
+
+        /* Overview */
+        .overview {
+            min-height: 900px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+
+            background-image: linear-gradient(rgba(25, 28, 36, 0.5), rgba(25, 28, 36, 0.5)), url("images/SpaceEscapeExampleImage4.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .overview-content {
+            max-width: 700px;
+            margin: 0 0 50px 40px;
+            padding: 15px;
+
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 8px;
+        }
+
+
+
+        /* Project */
+        .projects {
+            background-color: #222733;
+        }
+        /* Individual project container */
+
+        .project-entry {
+            background-color: #191c24;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 35px;
+            margin: 35px 0;
+            padding: 30px;
+        }
+        /* Project image */
+
+        .project-image {
+            flex: 0 0 45%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+            .project-image img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        /* Project details */
+
+        .project-info {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 35px;
+        }
+
+        .project-description {
+            min-width: 0;
+        }
+
+            .project-description h3 {
+                margin-top: 0;
+                margin-bottom: 8px;
+                color: #8ecbff;
+                font-size: 24px;
+            }
+
+        .project-tools {
+            margin-top: 0;
+            color: #abbfe0;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .project-description h4 {
+            margin: 22px 0 8px;
+            color: #8ecbff;
+            font-size: 16px;
+        }
+
+        .project-description p {
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .project-contributions {
+            border-left: 1px solid #343b49;
+            padding-left: 25px;
+        }
+
+
+            .project-contributions h4 {
+                margin: 0 0 12px;
+                color: #8ecbff;
+                font-size: 16px;
+            }
+
+            .project-contributions ul {
+                padding-left: 20px;
+                margin: 0;
+            }
+
+            .project-contributions li {
+                padding: 5px 0;
+                font-size: 15px;
+                line-height: 1.5;
+                color: #b0b5bf;
+            }
+            .project-contributions li b{
+                padding: 5px 0;
+                font-size: 15px;
+                line-height: 1.5;
+                color: #ffffff;
+            }
+
+        /* Project Footer */
+        .project-footer {
+            flex: 0 0 100%;
+            border-top: 1px solid #343b49;
+            padding-top: 15px;
+        }
+
+        /* About */
+        .about {
+            background-color: #191c24;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 280px 1.5fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+            .about-image img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+        .about-info p {
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .cv-button-container {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        /* Contact */
+        .contact {
+            background-color: #222733;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+            .contact-container .navigation-button {
+                width: 180px;
+                box-sizing: border-box;
+            }
+
+    </style>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>
+            <a href="#overview">Antonio Turner</a>
+        </h1>
+
+        <p>Student Developer | Game Programmer</p>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#projects" class="navigation-button">Projects</a>
+            <a href="#about" class="navigation-button">About</a>
+            <a href="#contact" class="navigation-button">Contact</a>
+        </nav>
+
+        <hr>
+    </header>
+
+    <main>
+        <!-- Overview -->
+        <section id="overview" class="section overview">
+            <div class="overview-content">
+                <h2>Overview</h2>
+
+                <p>I am a current student at AIE studying Game Development.</p>
+                <p>
+                    I have experience using <b>Unity</b>, <b>Unreal</b>, and <b>Raylib</b> to create games for education and passion.
+                </p>
+                <p>
+                    I excel at gameplay programming, but am interested in pursuing all aspects of game development.
+                </p>
+            </div>
+        </section>
+
+
+
+        <!-- Projects -->
+        <section id="projects" class="section projects">
+            <div class="container">
+
+                <h2>Major Projects</h2>
+                <p>Some of my larger game development projects.</p>
+
+                <!-- Major Project 1 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/MagicaBurstExample.png" alt="Magica Burst Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Magica Burst</h3>
+
+                            <p class="project-tools">
+                                Unreal Engine 5 | Blueprints | Perforce
+                                <br>
+                                AIE Group Project
+                            </p>
+                            <p>
+                                Magica Burst is a first-person time-trial movement shooter where the player uses magic to fight creatures and traverse levels as fast as possible. They must collect a set quota of materials throughout the level by defeating creatures to finish each level.
+                                <br><br>
+                                Throughout the duration of the project, I collaborated with a team of designers and artists to create a finished, polished game. As the sole programmer, I was responsible for the creation of all system design and architecture. This involved the creation of an in depth movement system, combat behaviors, leaderboards and a ghost system, alongside other supporting features.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Gameplay Programming</b></li>
+                                <li>Developed Movment &amp; Combat Systems
+                                <li>
+                                <li><b>Online Services Intergration</b></li>
+                                <li>Implemented Leaderboard using EOS
+                                <li>
+                                <li><b>System Archtecture</b></li>
+                                <li>Maintained all systems during developemnt
+                                <li>
+                                <li><b>Agile Developemnt</b></li>
+                                <li>Used Agile methedology in a team enviorment
+                                <li>
+                                <li><b>Version Control Experience</b></li>
+                                <li>Managed Perforce throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner, Cameron Pavey, Jordan Miles, Nathan McKenzie, Nicola Hartman
+                        </p>
+                        <p>
+                            <b>Ownership:</b> All rights reserved by the Academy of Interactive Entertainment Institute
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Major Project 2 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/SpaceEscapeExampleImage2.png" alt="Great Space Escape Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Great Space Escape</h3>
+
+                            <p class="project-tools">
+                                Unity | C# | Git / Github
+                                <br>
+                                AIE Group Project
+                            </p>
+                            <p>
+                                Great Space Espace has players attempting to escape a failing spaceship through solving puzzles to repair a space shuttle before all remaining oxygen drains.
+                                <br><br>
+                                Developed a small team project within a single semester, I served as the lead programmer, overseeing the project's system architecture and technical integration. My responsibilities included developing three distinct minigames, coordinating the integration of systems and implementing additional features to help deliver a complete playable prototype.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Gameplay Programming</b></li>
+                                <li>Developed three Gameplay Minigames</li>
+                                <li><b>System Architecture</b></li>
+                                <li>Maintained Functionality between Systems</li>
+                                <li><b>Team Leadership</b></li>
+                                <li>Management of Programming tasks and sprint scope for all members</li>
+                                <li><b>Git Version Control Experience</b></li>
+                                <li>Managed Git throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner, Daniel Carr, Roam Hunter, Jordan Kilanis, Jefferson Hosana
+                        </p>
+                        <p>
+                            <b>Ownership:</b> All rights reserved by the Academy of Interactive Entertainment Institute
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Major Project 3 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/UnconventialChessEampleImage.png" alt="Unconventional Chess Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Unconventional Chess</h3>
+
+                            <p class="project-tools">
+                                Unity | C# | Git / Github
+                                <br>
+                                Personal Project
+                            </p>
+                            <p>
+                                Unconventional Chess is an iteration of chess that allows users to use variants of chess pieces that have different benefits and downsides.
+                                <br><br>
+                                This project aimed to change the focus of chess from competitive strategy to experimentation to discover piece synergies and counters over a short term play experience. This project was created to further my own programming skills and apply learnt programming techniques to make a playable project.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Gameplay Programming</b></li>
+                                <li>Developed Customisable Chess System</li>
+                                <li><b>Applied Programming Patterns</b></li>
+                                <li>Applied Factory and Command Patterns</li>
+                                <li><b>Test Driven Development</b></li>
+                                <li>Use of functional testing to Improve Quality</li>
+                                <li><b>Git Version Control Experience</b></li>
+                                <li>Managed Git throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner
+                        </p>
+                        <p>
+                            <b>Ownership:</b> Sole Ownership
+                        </p>
+                    </div>
+                </div>
+
+
+
+                <!-- Technical Projects -->
+                <h2>Technical Projects</h2>
+                <p>Smaller projects demonstrating specific technical skills.</p>
+
+                <!-- Technical Project 1 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/ProceduralTerrainExampleImage.png" alt="Procedural Terrain Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Procedural Terrain</h3>
+
+                            <p class="project-tools">
+                                Unity | C# | HLSL
+                                <br>
+                                AIE Assessment Submission
+                            </p>
+                            <p>
+                                An Assessment by AIE that required the developement of a precedural map through a Vertex Shader as well as a shader to light the created map using Phong Lighting.
+                                <br><br>
+                                I was responsible for developing a displacment map at runtime using perlin noise, generating vertex terrain based on the displacment map and calculating normals and lighting for the generated terrain.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Noise Function Implementation</b></li>
+                                <li>Used Perlin Noise to generate a displacmnet map</li>
+                                <li><b>HLSL and Vertex Shader Experience</b></li>
+                                <li>Used Vertex Shaders to preceduarlly create terrain</li>
+                                <li><b>Git Version Control Experience</b></li>
+                                <li>Managed Git throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner
+                        </p>
+                        <p>
+                            <b>Ownership:</b> All rights reserved by the Academy of Interactive Entertainment Institute
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technical Project 2 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/NetworkedProjectExampleImage.png" alt="Raylib Networking Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Raylib Networking</h3>
+
+                            <p class="project-tools">
+                                Raylib | C++ | Cap'N Proto
+                                <br>
+                                AIE Assessment Submission
+                            </p>
+                            <p>
+                                An Assessmnet by AIE that required the developement of networked project that allowed Clients to connect to a Local Server and utalise TCP and UDP networking protocalls to create a playable multiplayer experience.
+                                <br><br>
+                                I was responsible for creating a networked expereince that used UDP snapshots to communicate a server authorative project to all connected clients.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Network Programming</b></li>
+                                <li>Designed and Developed an Authrative Server Project</li>
+                                <li><b>C++ Raylib Experiencce</b></li>
+                                <li>Utalised Raylib and C++ to create the project</li>
+                                <li><b>Cap'N Proto Experience</b></li>
+                                <li>Used Cap'N Proto to efficiently communicate messages between clients and servers</li>
+                                <li><b>Git Version Control Experience</b></li>
+                                <li>Managed Git throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner
+                        </p>
+                        <p>
+                            <b>Ownership:</b> All rights reserved by the Academy of Interactive Entertainment Institute
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technical Project 3 -->
+                <div class="project-entry card">
+                    <div class="project-image"> <img src="images/DescentExampleImage.png" alt="Descent Example Image"> </div>
+                    <div class="project-info">
+
+                        <div class="project-description">
+                            <h3>Descent</h3>
+
+                            <p class="project-tools">
+                                Unity | C# | Git / Github
+                                <br>
+                                GMTK Game Jam Submission
+                            </p>
+                            <p>
+                                Particpated in GMTK's 2025 Game Jam to create a game under extereme time pressure.
+                                <br><br>
+                                I was responsible for creating the creation of all programming required for the project. I was responsible for the development of a 2d player Controller as well as minnor gameplay systems such as a thunder system and a block switching system.
+                            </p>
+                        </div>
+
+                        <div class="project-contributions">
+                            <h4>Key Skills / Project Heighlights</h4>
+
+                            <ul>
+                                <li><b>Game Programming</b></li>
+                                <li>Created planned gameplay systems</li>
+                                <li><b>Experience Under Extreme Time Pressure</b></li>
+                                <li>Created the project in time for submission</li>
+                                <li><b>Git Version Control Experience</b></li>
+                                <li>Managed Git throughout developement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <p>
+                            <b>Development Team:</b> Antonio Turner, Liam Smith
+                        </p>
+                        <p>
+                            <b>Ownership:</b> Shared Ownership between Development Team
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <h2>About Me</h2>
+
+            <div class="about-container">
+
+                <!-- Portrait -->
+                <div class="about-image">
+                    <img src="images/profile.jpg" alt="Portrait">
+                </div>
+
+                <!-- Introduction -->
+                <div class="about-info card">
+                    <h3>Who I Am</h3>
+
+                    <p>
+                        I am a student game developer and programmer
+                        currently completing a Bachelor of Game
+                        Development at the Academy of Interactive Entertainment (AIE).
+                    </p>
+
+                    <p>
+                        I enjoy creating games, developing gameplay
+                        systems, and solving technical challenges.
+                        I am particularly interested in systems programming
+                        and the technical side of game development.
+                    </p>
+
+                    <p>
+                        I am actively working to expand my skills and
+                        understanding. I am interested in opportunities
+                        to collaborate with other developers, contribute
+                        to game projects, and gain professional experience
+                        to further pursue my career.
+                    </p>
+                </div>
+
+                <!-- Skills -->
+                <div class="about-skills card">
+                    <h3>Skills &amp; Tools</h3>
+
+                    <h4>Languages</h4>
+                    <ul>
+                        <li>C#, C++</li>
+                    </ul>
+
+                    <h4>Engines &amp; Tools</h4>
+                    <ul>
+                        <li>Unity, Unreal Engine</li>
+                        <li>Visual Studio</li>
+                        <li>Git / GitHub</li>
+                    </ul>
+
+                    <h4>Technical Skills</h4>
+                    <ul>
+                        <li>Gameplay Programming</li>
+                        <li>Multiplayer Architecture</li>
+                        <li>Computer Graphics</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="cv-button-container">
+                <a href="files/AntonioTurner_CV.pdf" class="navigation-button" download>Download CV</a>
+                <br><br><br>
+            </div>
+        </section>
+
+
+        <!-- Contact -->
+        <section id="contact" class="section contact">
+            <h2>Contact</h2>
+            <p>Email: Antonio.Turner102@gmail.com</p>
+
+            <a href="mailto:Antonio.Turner102@gmail.com" class="navigation-button"> Email Me </a>
+            <a href="https://antonioturner102.itch.io/" target="_blank" rel="noopener noreferrer" class="navigation-button"> Itch.io </a>
+            <a href="https://www.linkedin.com/in/antonio-turner-0a159a280/" target="_blank" rel="noopener noreferrer" class="navigation-button"> LinkedIn </a>
+
+
+        </section>
+
+    </main>
+
+    <script>
+        const header = document.querySelector(".header");
+
+        const collapseAt = 100;
+        const expandAt = 10;
+
+        let isCompact = false;
+
+        function updateHeader() {
+            const scrollPosition = window.scrollY;
+
+            if (!isCompact && scrollPosition > collapseAt) {
+                isCompact = true;
+                header.classList.add("scrolled");
+            } else if (isCompact && scrollPosition < expandAt) {
+                isCompact = false;
+                header.classList.remove("scrolled");
+            }
+        }
+
+        window.addEventListener("scroll", updateHeader, {
+            passive: true
+        });
+
+        updateHeader();
+    </script>
+</body>
+</html>
